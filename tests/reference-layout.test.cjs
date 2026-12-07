@@ -1,0 +1,16 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert'),crypto=require('crypto');
+const ctx={window:{},crypto:crypto.webcrypto,localStorage:{getItem:()=>null,setItem(){}},document:{addEventListener(){}},URL,URLSearchParams,Blob,TextEncoder};vm.createContext(ctx);
+for(const f of ['data.js','stakeholders.js','plan-data.js','plan-geometry.js','reference-layout.js','studio.js','generator.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist',f),'utf8'),ctx);
+const R=ctx.window.ManegeReference,E=ctx.window.ManegeGenerator.engine,S=ctx.window.ManegeStudio,P=ctx.window.MANEGE_PLAN;
+const seed=E.automaticSeed({id:'empty',name:'Leeg ontwerp',base:{},objects:[],camera:[0,0,1,1],scale:null},[]),before=JSON.stringify(seed);
+const result=E.automaticPlan(seed,{layout:'reference',stakeholders:['IVN','KNNV'],officeContainers:6,boosted:[]});
+assert(result.ok,JSON.stringify(result.hardConflicts));assert.equal(JSON.stringify(seed),before);assert.equal(result.strategy,'referentie-containerhal');assert.equal(result.objects.filter(o=>o.name.startsWith('Kantoorcontainer ')).length,6);
+const v={...seed,id:'ref',scale:result.outputScale,objects:result.objects,generation:{config:result.config}};S.validate({version:3,active:v.id,variants:[v]});
+for(const o of result.objects.filter(o=>o.module))assert(R.moduleValid(o,v.scale));assert.equal(R.audit(v).errors.length,0);assert(R.audit(v).routeConnected);
+assert(result.objects.filter(o=>o.function==='ontmoeting').every(o=>o.x<10));assert(result.objects.every(o=>o.generation.buildingId==='gebouw-a'));
+const boosted=E.automaticPlan(seed,{layout:'reference',stakeholders:['IVN','KNNV'],officeContainers:6,boosted:['I01','K01']});assert.deepStrictEqual(result.objects.map(o=>[o.x,o.y,o.w,o.h]),boosted.objects.map(o=>[o.x,o.y,o.w,o.h]));
+const officeModule=result.objects.find(o=>o.module),stretched={...officeModule,w:officeModule.w*2};assert(!R.moduleValid(stretched,v.scale));assert.throws(()=>S.validate({version:3,active:v.id,variants:[{...v,objects:[stretched]}]}),/containermaten/);
+const obstructed={...v,objects:v.objects.map(o=>o.id===officeModule.id?{...o,...R.routes()[0]}:o)};assert(R.audit(obstructed).errors.some(e=>e.includes('looproute')));
+const blockedSeed={...seed,objects:[{id:'manual',type:'furniture',name:'handmatig object',x:R.routes()[0].x,y:R.routes()[0].y,w:.5,h:.5}]};const blocked=R.plan(blockedSeed,{stakeholders:['IVN'],officeContainers:6});assert(!blocked.ok&&blocked.noPlacement);assert.equal(blocked.objects.length,1);assert.equal(blocked.objects[0].id,'manual');
+assert.equal(R.spec.office.length,6.058);assert.equal(R.spec.office.width,2.438);assert.equal(R.spec.paired.length,2*R.spec.office.length);
+console.log('PASS: reference program; identical fixed offices; coffee at canteen; connected reserved routes; no priority-based growth; no second-building spill; module size/import protection; obstruction rejects new layout and preserves manual work.');

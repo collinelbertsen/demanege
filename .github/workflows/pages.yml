@@ -22,6 +22,7 @@ jobs:
       - run: node tests/simple-generator.test.cjs
       - run: node tests/research-store.test.cjs
       - run: node tests/two-buildings.test.cjs
+      - run: node tests/reference-layout.test.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -12,3 +12,7 @@
 @media(max-width:640px){.organisation-grid,.needs-grid{grid-template-columns:1fr}.easy-stake h1{font-size:29px}.stake-top-actions .btn{width:100%;text-align:center}.easy-stake-filters{display:grid;grid-template-columns:1fr}.easy-comparison tbody th{min-width:140px;width:140px;padding:12px}.easy-comparison td,.easy-comparison thead th:not(:first-child){min-width:250px}.comparison-scroll{max-width:100%}.manage-toolbar{display:flex;flex-direction:column;align-items:stretch}.easy-stake-filters details[open]{display:block}.easy-stake{min-width:0}.organisation-card{min-width:0}#manage-dialog{padding:18px}.manage-dialog-actions{display:flex;gap:10px;flex-wrap:wrap}}
 
 body:has(.easy-stake){overflow-x:clip}.easy-stake{overflow-wrap:anywhere}.easy-stake-filters>*{min-width:0}.easy-stake-filters input,.easy-stake-filters select{box-sizing:border-box}
+
+.stake-top-actions,.stake-section-head,.need-actions,.manage-toolbar{align-items:center}.stake-top-actions>.btn{justify-content:center}.need-card{display:flex;flex-direction:column;align-items:stretch}.need-card .need-actions{margin-top:auto;margin-bottom:0;padding-top:16px}.organisation-card>.btn{justify-content:center}.easy-stake-filters>.btn{align-self:end;justify-content:center}.compare-picker>.btn{justify-content:center}.simple-management .manage-toolbar{display:flex;flex-wrap:wrap;gap:10px}.easy-stake h1{margin-top:0}
+
+a:has(.sr-only){position:relative}.simple-management .manage-toolbar .btn{justify-content:center}@media(max-width:640px){.simple-management .manage-toolbar{align-items:stretch}}

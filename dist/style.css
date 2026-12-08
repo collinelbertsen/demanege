@@ -48,3 +48,8 @@ main[data-page=dashboard]{padding-top:24px}
 @media(max-width:640px){.hub-dashboard .hub-welcome{display:block;padding:28px 24px;margin-bottom:30px}.hub-dashboard .hub-welcome h1{font-size:35px}.hub-dashboard .hub-section-heading{align-items:flex-start;gap:12px}.hub-dashboard .hub-action{padding:24px;gap:12px}.hub-dashboard .hub-action h3{min-height:0}.hub-dashboard .hub-actions{gap:16px}.hub-dashboard .hub-action-button{margin-top:4px}.hub-dashboard .hub-recent{margin-top:32px;padding-top:26px}.hub-dashboard .hub-empty{padding:22px 18px}.hub-dashboard .hub-empty>div{flex-basis:calc(100% - 70px)}.hub-dashboard .hub-interview{padding:24px;margin-bottom:32px}.hub-dashboard .hub-guide ol{gap:24px}}
 
 @media(min-width:641px) and (max-width:850px){.hub-dashboard .hub-action-button{min-height:72px}}
+
+/* Gelijke positie van verderwerken-knoppen bij wisselende kaartinhoud. */
+.hub-dashboard .hub-design{display:flex;flex-direction:column;align-items:flex-start;position:relative}
+.hub-dashboard .hub-design>.btn{margin-top:auto;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;position:relative}
+@media(max-width:640px){.hub-dashboard .hub-design>.btn{width:100%}}

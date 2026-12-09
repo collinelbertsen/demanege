@@ -25,6 +25,7 @@ jobs:
       - run: node tests/reference-layout.test.cjs
       - run: node tests/phases.test.cjs
       - run: node tests/help-page.test.cjs
+      - run: node tests/studio-quality.test.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

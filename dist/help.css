@@ -15,3 +15,6 @@
 .help-drawer a:focus-visible{outline:3px solid #347fa1;outline-offset:3px}
 @media(min-width:1000px){body.help-drawer-open{padding-right:480px}body.help-drawer-open .top{flex-wrap:wrap}body.help-drawer-open .hub-actions{grid-template-columns:1fr}body.help-drawer-open .hub-action h3{min-height:0}body.help-drawer-open .hub-welcome{grid-template-columns:1fr}body.help-drawer-open .hub-art{display:none}}
 @media(max-width:650px){.help-drawer{width:100%;max-width:100%;padding-top:32px}}
+
+/* Keep the tour spotlight transparent when the shared dialog theme loads later. */
+.manege-help.help-tour{background:transparent;border:0;box-shadow:none}
